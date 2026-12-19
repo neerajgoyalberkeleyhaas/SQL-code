@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_append_year_files",
+  "source_file": "Mainframe Data.sas",
+  "source_blob_sha": "829382b624d27051b573084c46e61824e5839178",
+  "source_commit": "5e24d2f41fac3ebd02b264062b120ba90acf1396",
+  "notes": "The %append macro from Mainframe Data.sas stacking yearly Act_Data tables onto the 1976 base with PROC APPEND; mock 2-row yearly tables replace the ODBC pull"
+}

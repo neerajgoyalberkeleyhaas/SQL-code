@@ -1,0 +1,94 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Mock yearly tables standing in for pmdata.Act_Data_<year> */
+5          libname pmdata '.';
+NOTE: Libref PMDATA was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_a7e99715aeee4e4ba205a18935781c81
+6
+7          %macro mock(year);
+8          data pmdata.Act_Data_&year;
+9            id_rssd=1001; dt=&year.1231; rcfd2170=1500; output;
+10           id_rssd=1002; dt=&year.1231; rcfd2170=800;  output;
+11         run;
+12         %mend;
+13         %mock(1976)
+
+NOTE: The data set PMDATA.ACT_DATA_1976 has 2 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+14         %mock(1977)
+
+NOTE: The data set PMDATA.ACT_DATA_1977 has 2 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15         %mock(1978)
+
+NOTE: The data set PMDATA.ACT_DATA_1978 has 2 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16         %mock(1979)
+
+NOTE: The data set PMDATA.ACT_DATA_1979 has 2 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17
+18         %macro append(file);
+19         proc append
+20         	base = pmdata.Act_Data_1976
+21         	data = &file;
+22         run;
+23         %mend;
+24         %append(pmdata.act_data_1977)
+NOTE: Appending PMDATA.ACT_DATA_1977 to PMDATA.ACT_DATA_1976.
+NOTE: There were 2 observations read from the data set PMDATA.ACT_DATA_1977.
+NOTE: 2 observations added.
+NOTE: The data set PMDATA.ACT_DATA_1976 has 4 observations and 3 variables.
+NOTE: PROCEDURE APPEND used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+25         %append(pmdata.act_data_1978)
+NOTE: Appending PMDATA.ACT_DATA_1978 to PMDATA.ACT_DATA_1976.
+NOTE: There were 2 observations read from the data set PMDATA.ACT_DATA_1978.
+NOTE: 2 observations added.
+NOTE: The data set PMDATA.ACT_DATA_1976 has 6 observations and 3 variables.
+NOTE: PROCEDURE APPEND used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26         %append(pmdata.act_data_1979)
+NOTE: Appending PMDATA.ACT_DATA_1979 to PMDATA.ACT_DATA_1976.
+NOTE: There were 2 observations read from the data set PMDATA.ACT_DATA_1979.
+NOTE: 2 observations added.
+NOTE: The data set PMDATA.ACT_DATA_1976 has 8 observations and 3 variables.
+NOTE: PROCEDURE APPEND used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27
+28         proc print data=pmdata.Act_Data_1976; run;
+
+NOTE: There were 8 observations read from the data set PMDATA.ACT_DATA_1976.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

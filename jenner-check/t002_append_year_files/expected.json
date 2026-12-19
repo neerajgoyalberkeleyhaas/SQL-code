@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-19T14:56:56.642079Z",
+  "_captured_run_id": "r_a7e99715aeee4e4ba205a18935781c81",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Appending PMDATA.ACT_DATA_1979 to PMDATA.ACT_DATA_1976.",
+    "NOTE: 2 observations added.",
+    "NOTE: The data set PMDATA.ACT_DATA_1976 has 8 observations and 3 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

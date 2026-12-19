@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_rename_and_clean_master",
+  "source_file": "Mainframe Data.sas",
+  "source_blob_sha": "829382b624d27051b573084c46e61824e5839178",
+  "source_commit": "5e24d2f41fac3ebd02b264062b120ba90acf1396",
+  "notes": "Rename/clean tail of Mainframe Data.sas (Master_dataset rename, Q4 year-end and all-quarter filters); the ODBC pull is replaced by a 6-row mock act_data_1976 and libnames point to '.'"
+}

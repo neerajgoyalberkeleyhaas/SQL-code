@@ -1,0 +1,106 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Mock inputs standing in for the mainframe pull (pmdata.act_data_1976) */
+5          libname pmdata '.';
+NOTE: Libref PMDATA was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_54897a66ab674552a3c09241eddb85fb
+6          libname Q4s '.';
+NOTE: Libref Q4S refers to the same physical library as PMDATA.
+NOTE: Libref Q4S was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_54897a66ab674552a3c09241eddb85fb
+7
+8          data pmdata.act_data_1976;
+9            input id_rssd dt nm_short $ nm_lgl $ dt_open city $ state_cd zip_cd insur_pri_cd
+10                 chtr_type_cd reg_hh_1_id reg_hh_1_pct id_fdic_cert rcfd2170;
+11           datalines;
+18         ;
+19         run;
+
+NOTE: The data set PMDATA.ACT_DATA_1976 has 6 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21         /*Just renaming some of the attribute variables to their RSSD number equivalents*/
+22
+23         data pmdata.Master_dataset;
+24         rename id_rssd = rssd9001
+25         nm_lgl = rssd9017
+26         dt_open = rssd9950
+27         city = rssd9130
+28         state_cd = rssd9210
+29         zip_cd = rssd9220
+30         insur_pri_cd = rssd9424
+31         reg_hh_1_id = rssd9348
+32         reg_hh_1_pct = rssd9349
+33         chtr_type_cd = rssd9048
+34         nm_short = rssd9010
+35         id_fdic_cert = rssd9050;
+36         set pmdata.act_data_1976;
+37         run;
+
+NOTE: There were 6 observations read from the data set PMDATA.ACT_DATA_1976.
+NOTE: The data set PMDATA.MASTER_DATASET has 6 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+38
+39         data Q4s.Master_data_Q4;
+40         set pmdata.Master_dataset;
+41         Year_end=substrn(dt,5,4);
+42         if year_end = 1231;
+43         if rssd9424 ^=0; /*Dropping observations if No Insurer is found */
+44         if rssd9210 > 0 and rssd9210 <57;  /*Dropping observations that are not in 1 of the 50 states*/
+45         if rcfd2170 in (0,.) then delete; *and Need to figure out what else Pablo wanted to condition on*/;
+46         run;
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      42:4
+
+NOTE: There were 6 observations read from the data set PMDATA.MASTER_DATASET.
+NOTE: The data set Q4S.MASTER_DATA_Q4 has 2 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+47
+48         data Q4s.Master_data;
+49         set pmdata.Master_dataset;
+50         Year_end=substrn(dt,5,4);
+51         if rssd9424 ^=0; /*Dropping observations if No Insurer is found */
+52         if rssd9210 > 0 and rssd9210 <57;  /*Dropping observations that are not in 1 of the 50 states*/
+53         if rcfd2170 in (0,.) then delete; *and Need to figure out what else Pablo wanted to condition on*/;
+54         run;
+
+NOTE: There were 6 observations read from the data set PMDATA.MASTER_DATASET.
+NOTE: The data set Q4S.MASTER_DATA has 3 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+55
+56         proc print data=Q4s.Master_data_Q4; run;
+
+NOTE: There were 2 observations read from the data set Q4S.MASTER_DATA_Q4.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57         proc print data=Q4s.Master_data; run;
+
+NOTE: There were 3 observations read from the data set Q4S.MASTER_DATA.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

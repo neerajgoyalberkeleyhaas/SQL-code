@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-19T14:56:56.641821Z",
+  "_captured_run_id": "r_54897a66ab674552a3c09241eddb85fb",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set Q4S.MASTER_DATA_Q4 has 2 observations and 15 variables.",
+    "NOTE: The data set Q4S.MASTER_DATA has 3 observations and 15 variables.",
+    "NOTE: The data set PMDATA.MASTER_DATASET has 6 observations and 14 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
